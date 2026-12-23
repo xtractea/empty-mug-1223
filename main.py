@@ -1,7 +1,22 @@
-#!/usr/bin/env python3
-"""Empty mug, 3 PM: one text, at most 160 characters."""
+"""A tiny 3 PM note from an empty mug."""
 
-print(
-    "hey. it's me, your mug. i've been empty since 11 and the 3pm slump "
-    "just walked in wearing your face. refill me or we both go down."
-)
+SCENE = {
+    "hour": "3 PM",
+    "object": "empty mug",
+    "mood": "quietly hopeful",
+    "wish": "one last warm refill before the afternoon slips away",
+}
+
+
+def compose() -> str:
+    line = (
+        f"At {SCENE['hour']}, my {SCENE['object']} sits {SCENE['mood']}, "
+        f"dreaming of {SCENE['wish']}."
+    )
+    assert "\n" not in line
+    assert len(line) <= 160
+    return line
+
+
+if __name__ == "__main__":
+    print(compose())
